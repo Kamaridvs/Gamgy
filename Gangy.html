@@ -389,7 +389,7 @@
         canvas = document.getElementById('game-canvas'); ctx = canvas.getContext('2d');
         document.getElementById('screen-battle').addEventListener('click', (e) => {
             if(state === "DIALOGUE") {
-                if(isTyping) { typedText = currentText; textCharIndex = currentText.length; document.getElementById('dialogue-text').innerHTML = typedText + " <span class='blink'>â¼</span>"; isTyping = false; }
+                if(isTyping) { typedText = currentText; textCharIndex = currentText.length; document.getElementById('dialogue-text').innerHTML = typedText + " <span class='blink'>▼</span>"; isTyping = false; }
                 else advanceDialogue();
             } else if (state === "BATTLE" && e.target.closest('#dialogue-box')) { if(!isTyping) advanceDialogue(); }
         });
@@ -1213,7 +1213,7 @@
                 typeTimer = 0;
                 typedText += currentText.charAt(textCharIndex);
                 textCharIndex++;
-                document.getElementById('dialogue-text').innerHTML = typedText + (textCharIndex >= currentText.length ? " <span class='blink'>â¼</span>" : "");
+                document.getElementById('dialogue-text').innerHTML = typedText + (textCharIndex >= currentText.length ? " <span class='blink'>▼</span>" : "");
                 if (textCharIndex >= currentText.length) isTyping = false;
             }
         }
@@ -1224,5 +1224,3 @@
 </script>
 </body>
 </html>
-
-
